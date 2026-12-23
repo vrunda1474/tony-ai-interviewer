@@ -1,0 +1,130 @@
+
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>window.speechSynthesis?.getVoices()</script>
+<meta name="description" content="Practice eight personalised HR or technical interview questions with Tony and review your answers in a printable report.">
+<title>Tony • Interview studio</title>
+<link rel="stylesheet" href="style.css">
+
+<header>
+<strong>
+<span class="wave">
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+</span>Tony</strong>
+</header>
+<main>
+<section id="intro">
+<h1>Hey, it’s <span>Tony!</span>
+</h1>
+<p>Your practice interviewer</p>
+<canvas width="820" height="600" aria-label="Animated glowing violet voice orb">
+</canvas>
+<form id="hello">
+<label>What is your name?<input id="who" required maxlength="70" placeholder="Enter your name" autocomplete="given-name">
+</label>
+<button>Get Started</button>
+</form>
+
+</section>
+<section hidden class="panel" id="profile">
+<h2 id="greet">
+</h2>
+<p>Let’s begin the interview. First, please fill out this form.</p>
+<p style="font-size:14px">Your résumé and answers are processed in this tab. Browser voices may use online services. Leave out sensitive details. Scores use a keyword checklist.</p>
+<form autocomplete="off" id="info">
+<div class="grid">
+<label>Name<input required name="name" maxlength="70">
+</label>
+<label>Experience<input name="experience" required placeholder="Fresher or 2 years in sales" maxlength="120">
+</label>
+<label>Job role<input required name="role" placeholder="Data Analyst" maxlength="100">
+</label>
+<label>Company<input required name="company" placeholder="Company name" maxlength="100">
+</label>
+</div>
+<label>Résumé · PDF, DOCX or TXT, up to 5 MB<input type="file" name="file" accept=".pdf,.docx,.txt">
+</label>
+<details>
+<summary>Or paste your résumé</summary>
+<textarea name="resume" rows="5" maxlength="18000" placeholder="Include your skills and projects">
+</textarea>
+</details>
+<label>Job description<textarea name="jd" rows="4" required minlength="10" maxlength="7000" placeholder="Paste the role responsibilities and requirements">
+</textarea>
+</label>
+<div class="row">
+<button type="button" class="light" onclick="show('intro')">Back</button>
+<button>Choose interview</button>
+</div>
+</form>
+</section>
+<section hidden id="choice" class="panel">
+<div class="tag">Easy to medium</div>
+<h2>Which interview would you like?</h2>
+<button onclick="start('HR')">HR interview<small>Career goals, teamwork, scenarios and salary</small>
+</button>
+<button onclick="start('Technical')">Technical interview<small>Projects, job skills, coding and programming basics</small>
+</button>
+</section>
+<section hidden class="panel" id="room">
+<div class="row">
+<b id="count">
+</b>
+<button class="light" id="again">▷ Repeat</button>
+</div>
+<progress max="8" id="bar">
+</progress>
+<div id="topic" class="tag">
+</div>
+<h2 id="question">
+</h2>
+<textarea id="answer" aria-label="Your answer" maxlength="5000" placeholder="Type your answer here…">
+</textarea>
+<div class="row">
+<button class="light" id="skip">Skip</button>
+<button id="next">Submit answer</button>
+</div>
+
+<footer id="method">
+</footer>
+</section>
+<section hidden id="report">
+<div class="panel">
+<div class="tag">Your practice report</div>
+<h2 id="summary">
+</h2>
+<b id="total">
+</b>
+<p id="weak">
+</p>
+<small>Checklist ratings measure keyword coverage and detail. They can miss valid answers or reward incorrect ones.</small>
+<div class="row" style="margin-top:18px">
+<button onclick="show('choice')">Practice again</button>
+<button class="light" onclick="print()">Print / Save PDF</button>
+<button class="light" onclick="location.reload()">Reset</button>
+</div>
+</div>
+<div id="results">
+</div>
+</section>
+<div id="msg" role="status">
+</div>
+</main>
+<script src="questions.js">
+</script>
+<script src="fflate.js">
+</script>
+<script src="interview.js">
+</script>
+</html>
